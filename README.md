@@ -6,6 +6,20 @@ App web hecha en React que muestra el clima actual de varias ciudades (Montevide
 
 Es un **proyecto de práctica para aprender React**, hecho entre diciembre de 2019 y marzo de 2020 siguiendo un curso (en la historia de git hay commits como "Seccion 3" y "Seccion 4"). La app se armó con Create React App y es una sola pantalla: una lista de ciudades a la izquierda y un panel de detalle a la derecha, que quedó sin terminar.
 
+## Demo
+
+Las dos versiones muestran lo mismo: el clima de las 7 ciudades.
+
+**Sin IA**: el código original, con Create React App ([rama `codigo-sin-ia-legacy`](https://github.com/Gurizzo/Weather_App/tree/codigo-sin-ia-legacy), [Release `sin-ia`](https://github.com/Gurizzo/Weather_App/releases/tag/sin-ia)).
+
+![Demo de la versión original, sin IA](docs/demo-sin-ia.gif)
+
+**Con IA**: la versión actual de `master`, migrada a Vite ([Release `v1.0.0`](https://github.com/Gurizzo/Weather_App/releases/tag/v1.0.0)).
+
+![Demo de la versión actual, con IA](docs/demo.gif)
+
+Para probarla, descargar el código fuente (`.zip`) del Release y seguir los pasos de [Cómo correrla](#cómo-correrla): hace falta una clave propia de OpenWeatherMap.
+
 ## Temas que trabaja
 
 | Tema | Dónde se ve |
