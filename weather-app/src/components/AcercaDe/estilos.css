@@ -1,0 +1,29 @@
+.pieDePagina {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 8px 10px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.pieDePagina a,
+.contenidoAcercaDe a {
+    color: #5c6bc0;
+    overflow-wrap: anywhere;
+}
+
+.tituloCreditos {
+    margin-top: 16px !important;
+}
+
+.listaCreditos {
+    margin: 4px 0 0;
+    padding-left: 20px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}

@@ -59,6 +59,7 @@ weather-app/
     ├── constants/           URL de la API y estados del tiempo
     ├── Services/            Arma la URL de cada ciudad y transforma la respuesta
     └── components/
+        ├── AcercaDe/        Pie con la atribución de OpenWeather y el panel "Acerca de"
         ├── IconoClima/      Ícono del clima (reemplaza a react-weathericons)
         └── WeatherLocation/ Ciudad, lista de ciudades y datos del clima
 ```
@@ -81,6 +82,22 @@ Hace falta Node.js 20.19 o superior y una clave gratuita de [OpenWeatherMap](htt
    La app queda en http://localhost:3000.
 
 Los demás comandos (pruebas, build) están en [`weather-app/README.md`](weather-app/README.md).
+
+## Acerca de
+
+Al pie de la lista de ciudades está la atribución de OpenWeather y el botón **Acerca de**, que abre un panel con el nombre de la app, la versión (se toma de `weather-app/package.json` al compilar), el autor, el enlace a mi [portfolio](https://gurizzo.github.io/Portfolio/), el enlace a este repo y los créditos de abajo.
+
+## Créditos
+
+Lo que es de terceros. Tiene que coincidir con el panel "Acerca de" ([`src/components/AcercaDe/index.jsx`](weather-app/src/components/AcercaDe/index.jsx)).
+
+| Qué | Nombre | Autor | Licencia | Fuente |
+|---|---|---|---|---|
+| Datos del clima | OpenWeather (API de clima actual) | OpenWeather Ltd. | ODbL, con atribución obligatoria ("Weather data provided by OpenWeather", que la app muestra al pie) | https://openweathermap.org/ · [licencia y atribución](https://openweathermap.org/faq) |
+| Íconos del clima | Weather Icons 2.0.9 (desde cdnjs) | Erik Flowers (diseño original de Lukas Bischoff) | SIL OFL 1.1 (íconos) y MIT (CSS) | https://erikflowers.github.io/weather-icons/ |
+| Fuente | Roboto (desde Google Fonts) | Christian Robertson, ParaType y Font Bureau | SIL OFL 1.1 | https://github.com/google/fonts/tree/main/ofl/roboto |
+| Ícono de la pestaña (`favicon.ico`, `logo192.png`, `logo512.png`) | Logo de React de la plantilla de Create React App | Meta Platforms, Inc. | MIT | https://github.com/facebook/create-react-app |
+| Librerías | React, Material-UI, react-flexbox-grid, convert-units y prop-types | Sus autores | MIT | Ver `weather-app/package.json` |
 
 ## Código original (sin IA)
 
