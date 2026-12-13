@@ -79,11 +79,11 @@ const AcercaDe = () => {
                     <EnlaceExterno href="https://openweathermap.org/">OpenWeather</EnlaceExterno>
                 </span>
             </span>
-            <Button size="small" color="primary" onClick={() => setAbierto(true)}>
+            <Button size="small" className="botonAcercaDe" onClick={() => setAbierto(true)}>
                 Acerca de
             </Button>
 
-            <Dialog open={abierto} onClose={() => setAbierto(false)} aria-labelledby="titulo-acerca-de" scroll="paper">
+            <Dialog open={abierto} onClose={() => setAbierto(false)} aria-labelledby="titulo-acerca-de" scroll="paper" PaperProps={{ className: 'panelAcercaDe' }}>
                 <DialogTitle id="titulo-acerca-de">Weather App</DialogTitle>
                 <DialogContent dividers className="contenidoAcercaDe">
                     <Typography variant="body1">Versión {versionApp}</Typography>
@@ -111,7 +111,7 @@ const AcercaDe = () => {
                     </ul>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={() => setAbierto(false)} color="primary">Cerrar</Button>
+                    <Button onClick={() => setAbierto(false)} className="botonAcercaDe">Cerrar</Button>
                 </DialogActions>
             </Dialog>
         </footer>

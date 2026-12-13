@@ -5,15 +5,45 @@
     justify-content: space-between;
     gap: 4px 12px;
     padding: 8px 10px;
-    font-family: 'Roboto', sans-serif;
+    font-family: Consolas, 'Courier New', monospace;
     font-size: 0.85rem;
-    color: #888;
+    color: #ff8a1f;
 }
 
 .pieDePagina a,
 .contenidoAcercaDe a {
-    color: #5c6bc0;
+    color: #5ab8e8;
     overflow-wrap: anywhere;
+}
+
+/* Botones "Acerca de" y "Cerrar" con el estilo del tablero. */
+.botonAcercaDe {
+    color: #ff8a1f !important;
+    border: 2px solid #ff8a1f !important;
+    border-radius: 0 !important;
+    font-weight: 800 !important;
+    letter-spacing: 3px !important;
+}
+
+/* Panel del "Acerca de": fondo oscuro, borde naranja y esquinas cortadas. */
+.panelAcercaDe {
+    background: #120a04 !important;
+    color: #ff8a1f !important;
+    border: 2px solid #ff8a1f;
+    border-radius: 0 !important;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+.panelAcercaDe h2 {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 800;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+.panelAcercaDe .MuiDialogContent-dividers {
+    border-color: #7a3a00;
+}
+.panelAcercaDe .MuiTypography-root {
+    color: inherit;
 }
 
 .atribucionOpenWeather {

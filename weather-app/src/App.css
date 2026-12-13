@@ -1,44 +1,128 @@
-.App {
+/* Paleta del rediseño (estilo del panel "Consejo de agentes"). */
+:root {
+  --fondo: #050302;
+  --fondo-panel: #120a04;
+  --naranja: #ff8a1f;
+  --naranja-oscuro: #7a3a00;
+  --celeste: #5ab8e8;
+  --verde: #3fd17a;
+  --rojo: #ff3b30;
+  --mono: Consolas, 'Courier New', monospace;
+  --titulos: 'Arial Narrow', Arial, sans-serif;
+  --corte: 18px;
+}
+
+.tablero {
+  max-width: 1100px;
+  margin: 16px auto;
+  border: 2px solid var(--naranja);
+  padding: 0 20px;
+  color: var(--naranja);
+  font-family: var(--titulos);
+  box-sizing: border-box;
+}
+
+/* Franjas de advertencia diagonales arriba y abajo. */
+.franjaAdvertencia {
+  height: 22px;
+  margin: 0 -20px;
+  background: repeating-linear-gradient(-45deg, var(--naranja-oscuro) 0 12px, var(--fondo) 12px 24px);
+  border-top: 2px solid var(--naranja);
+  border-bottom: 2px solid var(--naranja);
+}
+.franjaAdvertencia:first-child { border-top: none; }
+.franjaAdvertencia:last-child { border-bottom: none; }
+
+/* react-flexbox-grid trae márgenes negativos: se anulan para no generar scroll horizontal. */
+.cabecera {
+  margin: 0 !important;
+  padding: 20px 0 8px;
+}
+
+.panelLateral {
+  border-top: 2px solid var(--naranja-oscuro);
+  border-bottom: 2px solid var(--naranja-oscuro);
+  padding: 10px 4px;
+  margin: 8px 0;
+}
+
+.tituloLateral {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.datosMono {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 10px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+}
+.datosMono dd { margin: 0; }
+
+.leyenda {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+.muestra {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+}
+.muestra.frio { background: var(--celeste); }
+.muestra.templado { background: var(--verde); }
+.muestra.calor { background: var(--rojo); }
+
+.centro {
   text-align: center;
+  padding: 4px 0;
+}
+.logoGato { display: block; margin: 0 auto; }
+
+.tituloApp {
+  margin: 10px 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 900;
+  letter-spacing: 6px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.subtituloApp {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--naranja);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
-.App-logo {
-  height: 80vmin;
-  pointer-events: none;
+.barraInferior {
+  margin: 20px 0 4px;
+  padding: 10px;
+  border: 2px solid var(--naranja);
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 6px;
+  text-transform: uppercase;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.details {
-  background: #999;
-  height: 100vh;
-  width: 100%;
+@media (max-width: 47.99em) {
+  .tablero { margin: 0; border-left: none; border-right: none; padding: 0 12px; }
+  .franjaAdvertencia { margin: 0 -12px; }
+  .columnaCentro { order: -1; }
+  .tituloApp { font-size: 1.6rem; letter-spacing: 5px; }
+  .barraInferior { letter-spacing: 3px; }
 }

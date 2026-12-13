@@ -1,34 +1,61 @@
-.locationCont{
+/* Tarjetas de ciudades: cuadrantes con esquinas cortadas, coloreados según la temperatura. */
+.locationList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+}
+
+/* Si queda una tarjeta sola en la última fila, ocupa todo el ancho. */
+.locationList > .weatherLocationCont:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.weatherLocationCont {
+    padding: 3px;
+    background: var(--naranja);
+    clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, var(--corte) 100%, 0 calc(100% - var(--corte)));
+    cursor: pointer;
+    min-width: 0;
+}
+
+.tarjetaInterior {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 18px 22px;
+    clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, var(--corte) 100%, 0 calc(100% - var(--corte)));
+    background: var(--fondo-panel);
+    color: var(--naranja);
+    font-family: var(--titulos);
+}
+
+.tarjeta-frio .tarjetaInterior { background: var(--celeste); color: var(--fondo); }
+.tarjeta-templado .tarjetaInterior { background: var(--verde); color: var(--fondo); }
+.tarjeta-calor .tarjetaInterior { background: var(--rojo); color: var(--fondo); }
+.tarjeta-cargando { background: var(--naranja-oscuro); }
+
+.locationCont {
     width: 100%;
-    height: 35px;
     text-align: left;
-    color: #888;
-    line-height: 35px;
     overflow: hidden;
 }
-.locationCont h1{
+.locationCont h1 {
     margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
     white-space: nowrap;
-
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-
-@media (max-width: 64em){
-    .locationList{
-        max-height: 30vh;
-        overflow: auto;
-        margin-bottom: 20px;
-    }
+.cargandoClima {
+    margin-top: 12px;
+    color: var(--naranja) !important;
 }
 
-.weatherLocationCont{
-width: calc(100%-20px);
-margin-left: 10px;
-margin-right: 10px;
-min-width: 25px;
-box-sizing: border-box;
-padding: 25px;
-font-family: 'Roboto',sans-serif;
-box-shadow: 10px 10px 40px -12px rgba(0.0,0,0.75);
+@media (max-width: 47.99em) {
+    .locationList { grid-template-columns: minmax(0, 1fr); }
+    .locationCont h1 { font-size: 1.3rem; letter-spacing: 2px; }
 }
-

@@ -5,6 +5,7 @@ import CircularProgress from '@material-ui/core/CircularProgress';
 import WeatherData from './WeatherData';
 import { PropTypes } from 'prop-types';
 import transformWeather from '../../Services/transformWeather';
+import estadoTermico from '../../Services/estadoTermico';
 
 import './styles.css';
 
@@ -48,15 +49,14 @@ class WeatherLocation extends Component {
         const { onWeatherLocationClick } = this.props;
         const { city, data } = this.state;
         return (
-            <div className="weatherLocationCont" onClick={onWeatherLocationClick} >
-                <Location city={city}></Location>
-                {data ?
-                    <WeatherData data={data}></WeatherData> :
-                    <CircularProgress></CircularProgress>
-                }
-
-
-
+            <div className={`weatherLocationCont tarjeta-${estadoTermico(data && data.temperature)}`} onClick={onWeatherLocationClick} >
+                <div className="tarjetaInterior">
+                    <Location city={city}></Location>
+                    {data ?
+                        <WeatherData data={data}></WeatherData> :
+                        <CircularProgress className="cargandoClima" aria-label={`Cargando el clima de ${city}`}></CircularProgress>
+                    }
+                </div>
             </div>
         );
     }
