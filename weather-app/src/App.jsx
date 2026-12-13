@@ -6,6 +6,7 @@ import ToolBar from '@material-ui/core/Toolbar';
 import './App.css';
 import { Grid, Col, Row } from 'react-flexbox-grid';
 import LocationList from './components/WeatherLocation/LocationList';
+import AcercaDe from './components/AcercaDe';
 
 const cities = [
 
@@ -45,6 +46,8 @@ class App extends Component {
           <Col xs={12} md={6}>
 
             <LocationList cities={cities} onSelectedLocation={this.handleSelectionLocation} />
+
+            <AcercaDe />
 
           </Col>
 
