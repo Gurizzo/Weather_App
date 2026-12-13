@@ -85,7 +85,7 @@ Los demás comandos (pruebas, build) están en [`weather-app/README.md`](weather
 
 ## Acerca de
 
-Al pie de la lista de ciudades está la atribución de OpenWeather y el botón **Acerca de**, que abre un panel con el nombre de la app, la versión (se toma de `weather-app/package.json` al compilar), el autor, el enlace a mi [portfolio](https://gurizzo.github.io/Portfolio/), el enlace a este repo y los créditos de abajo.
+Al pie de la lista de ciudades está la atribución de OpenWeather (logo, texto y enlace) y el botón **Acerca de**, que abre un panel con el nombre de la app, la versión (se toma de `weather-app/package.json` al compilar), el autor, el enlace a mi [portfolio](https://gurizzo.github.io/Portfolio/), el enlace a este repo y los créditos de abajo.
 
 ## Créditos
 
@@ -93,7 +93,8 @@ Lo que es de terceros. Tiene que coincidir con el panel "Acerca de" ([`src/compo
 
 | Qué | Nombre | Autor | Licencia | Fuente |
 |---|---|---|---|---|
-| Datos del clima | OpenWeather (API de clima actual) | OpenWeather Ltd. | ODbL, con atribución obligatoria ("Weather data provided by OpenWeather", que la app muestra al pie) | https://openweathermap.org/ · [licencia y atribución](https://openweathermap.org/faq) |
+| Datos del clima | OpenWeather (API de clima actual) | OpenWeather Ltd. | ODbL, con atribución obligatoria ("Weather data provided by OpenWeather", su logo y un enlace a su sitio, que la app muestra al pie) | https://openweathermap.org/ · [licencia y atribución](https://openweathermap.org/faq) |
+| Logo de OpenWeather (`weather-app/src/assets/logo-openweather.svg`, al pie y en el "Acerca de") | Logo de OpenWeather | OpenWeather Ltd. | Marca de OpenWeather; se usa sin modificar porque su atribución lo pide ([FAQ, "How should I credit OpenWeather?"](https://openweathermap.org/faq)). Su sitio no tiene una página de recursos de marca, así que el archivo es el del encabezado de su web, bajado el 13/12/2026 | https://openweathermap.org/payload/api/media/file/ow_logo.svg |
 | Íconos del clima | Weather Icons 2.0.9 (desde cdnjs) | Erik Flowers (diseño original de Lukas Bischoff) | SIL OFL 1.1 (íconos) y MIT (CSS) | https://erikflowers.github.io/weather-icons/ |
 | Fuente | Roboto (desde Google Fonts) | Christian Robertson, ParaType y Font Bureau | SIL OFL 1.1 | https://github.com/google/fonts/tree/main/ofl/roboto |
 | Ícono de la pestaña (`favicon.ico`, `logo192.png`, `logo512.png`) | Logo de React de la plantilla de Create React App | Meta Platforms, Inc. | MIT | https://github.com/facebook/create-react-app |

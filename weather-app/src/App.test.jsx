@@ -29,6 +29,7 @@ test('el "Acerca de" muestra la versión de package.json, el autor, los enlaces 
   render(<App />);
 
   expect(screen.getByText('OpenWeather', { selector: 'footer a' })).toHaveAttribute('href', 'https://openweathermap.org/');
+  expect(screen.getByAltText('Logo de OpenWeather').closest('a')).toHaveAttribute('href', 'https://openweathermap.org/');
   fireEvent.click(screen.getByRole('button', { name: 'Acerca de' }));
 
   expect(screen.getByText(`Versión ${paquete.version}`)).toBeInTheDocument();
@@ -37,6 +38,7 @@ test('el "Acerca de" muestra la versión de package.json, el autor, los enlaces 
   expect(screen.getByRole('link', { name: 'Código en GitHub' })).toHaveAttribute('href', 'https://github.com/Gurizzo/Weather_App');
   expect(screen.getByRole('link', { name: 'Weather Icons' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Roboto' })).toBeInTheDocument();
+  expect(screen.getAllByAltText('Logo de OpenWeather')).toHaveLength(2);
 
   vi.unstubAllGlobals();
 });

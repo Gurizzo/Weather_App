@@ -5,6 +5,7 @@ import DialogTitle from '@material-ui/core/DialogTitle';
 import DialogContent from '@material-ui/core/DialogContent';
 import DialogActions from '@material-ui/core/DialogActions';
 import Typography from '@material-ui/core/Typography';
+import logoOpenWeather from '../../assets/logo-openweather.svg';
 import './estilos.css';
 
 // La versión sale de package.json al compilar (ver `define` en vite.config.js).
@@ -21,6 +22,14 @@ const creditos = [
         autor: 'OpenWeather Ltd.',
         licencia: 'ODbL (atribución obligatoria)',
         enlace: 'https://openweathermap.org/',
+    },
+    {
+        que: 'Logo de OpenWeather',
+        nombre: 'OpenWeather',
+        autor: 'OpenWeather Ltd.',
+        licencia: 'propia de OpenWeather (marca, se usa sin modificar)',
+        logo: logoOpenWeather,
+        enlace: 'https://openweathermap.org/faq',
     },
     {
         que: 'Íconos del clima',
@@ -61,9 +70,14 @@ const AcercaDe = () => {
 
     return (
         <footer className="pieDePagina">
-            <span>
-                Weather data provided by{' '}
-                <EnlaceExterno href="https://openweathermap.org/">OpenWeather</EnlaceExterno>
+            <span className="atribucionOpenWeather">
+                <EnlaceExterno href="https://openweathermap.org/">
+                    <img src={logoOpenWeather} alt="Logo de OpenWeather" className="logoOpenWeather" />
+                </EnlaceExterno>
+                <span>
+                    Weather data provided by{' '}
+                    <EnlaceExterno href="https://openweathermap.org/">OpenWeather</EnlaceExterno>
+                </span>
             </span>
             <Button size="small" color="primary" onClick={() => setAbierto(true)}>
                 Acerca de
@@ -85,8 +99,11 @@ const AcercaDe = () => {
                     </Typography>
                     <ul className="listaCreditos">
                         {creditos.map(credito => (
-                            <li key={credito.nombre}>
+                            <li key={credito.que}>
                                 <strong>{credito.que}:</strong>{' '}
+                                {credito.logo && (
+                                    <img src={credito.logo} alt="Logo de OpenWeather" className="logoOpenWeather logoEnCreditos" />
+                                )}
                                 <EnlaceExterno href={credito.enlace}>{credito.nombre}</EnlaceExterno>
                                 {' — '}{credito.autor}{' · Licencia '}{credito.licencia}
                             </li>

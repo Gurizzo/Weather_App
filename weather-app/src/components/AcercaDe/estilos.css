@@ -16,6 +16,30 @@
     overflow-wrap: anywhere;
 }
 
+.atribucionOpenWeather {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.logoOpenWeather {
+    display: block;
+    height: 32px;
+    width: auto;
+    /* Fondo blanco para que la palabra (negra en el logo) se lea también en tema oscuro, sin modificar el archivo. */
+    background: #fff;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+
+.logoEnCreditos {
+    display: inline-block;
+    height: 24px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
 .tituloCreditos {
     margin-top: 16px !important;
 }
